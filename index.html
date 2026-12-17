@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bernards Gulbis - Senior Full-Stack Engineer contracting through Gulbis Solutions. .NET 10, C#, React, TypeScript and Azure. Available for contract work, remote across the EU and UK.">
-    <title>Bernards Gulbis | Senior Full-Stack Engineer</title>
+    <meta name="description" content="Bernards Gulbis - Senior .NET and Azure contractor. Legacy modernization and business-critical systems integration through Gulbis Solutions. Remote across the EU and UK.">
+    <title>Bernards Gulbis | Senior .NET &amp; Azure contractor</title>
     <link rel="canonical" href="https://bg.id.lv/index.html">
     <link rel="alternate" hreflang="en" href="https://bg.id.lv/index.html">
     <link rel="alternate" hreflang="lv" href="https://bg.id.lv/lv.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bg.id.lv/index.html">
-    <meta property="og:title" content="Bernards Gulbis | Senior Full-Stack Engineer">
-    <meta property="og:description" content="Senior Full-Stack Engineer contracting through Gulbis Solutions. .NET 10, C#, React, TypeScript and Azure. Available for contract work, remote across the EU and UK.">
+    <meta property="og:title" content="Bernards Gulbis | Senior .NET &amp; Azure contractor">
+    <meta property="og:description" content="Bernards Gulbis - Senior .NET and Azure contractor. Legacy modernization and business-critical systems integration through Gulbis Solutions. Remote across the EU and UK.">
     <meta property="og:image" content="https://bg.id.lv/assets/img/profile.png">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="lv_LV">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Bernards Gulbis | Senior Full-Stack Engineer">
-    <meta name="twitter:description" content="Senior Full-Stack Engineer contracting through Gulbis Solutions. .NET 10, C#, React, TypeScript and Azure. Available for contract work, remote across the EU and UK.">
+    <meta name="twitter:title" content="Bernards Gulbis | Senior .NET &amp; Azure contractor">
+    <meta name="twitter:description" content="Bernards Gulbis - Senior .NET and Azure contractor. Legacy modernization and business-critical systems integration through Gulbis Solutions. Remote across the EU and UK.">
     <meta name="twitter:image" content="https://bg.id.lv/assets/img/profile.png">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +27,16 @@
     <!-- `defer` keeps end-of-parse execution but lets the preload scanner fetch
          it immediately, rather than only after ~50 KB of HTML is parsed. -->
     <script defer src="js/script.js"></script>
-    <noscript><style>.reveal, .stagger > * { opacity: 1 !important; transform: none !important; }</style></noscript>
     <script>
     (function() {
-        const t = localStorage.getItem('bg-portfolio-theme') ||
-            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', t);
+        let theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+            const savedTheme = localStorage.getItem('bg-portfolio-theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
+        } catch (error) {
+            // Storage is optional; keep the system preference when unavailable.
+        }
+        document.documentElement.setAttribute('data-theme', theme);
     })();
     </script>
 </head>
@@ -45,8 +49,8 @@
             <a href="#hero" class="nav__logo">Bernards Gulbis</a>
             <ul class="nav__links" id="navLinks" role="list">
                 <li><a href="#about" class="nav__link">About</a></li>
+                <li><a href="#portfolio" class="nav__link">Work</a></li>
                 <li><a href="#skills" class="nav__link">Skills</a></li>
-                <li><a href="#portfolio" class="nav__link">Portfolio</a></li>
                 <li><a href="#experience" class="nav__link">Experience</a></li>
                 <li><a href="#credentials" class="nav__link">Credentials</a></li>
                 <li><a href="#contact" class="nav__link">Contact</a></li>
@@ -98,15 +102,20 @@
         <section class="hero" id="hero">
             <div class="hero__inner container">
                 <div class="hero__content">
-                    <h1 class="hero__title">Bernards Gulbis</h1>
-                    <p class="hero__tagline">Senior Full-Stack Engineer | .NET 10, C#, React, TypeScript</p>
+                    <p class="hero__eyebrow">Bernards Gulbis</p>
+                    <h1 class="hero__title">Senior .NET &amp; Azure contractor</h1>
+                    <p class="hero__tagline">I modernize legacy platforms and integrate business-critical systems.</p>
+                    <p class="hero__proof">15+ years delivering software across healthcare, government and retail.</p>
                     <p class="hero__availability">Available for contract work &middot; Remote (EU &amp; UK)</p>
-                    <a href="#contact" class="hero__cta">Get in touch</a>
+                    <div class="hero__actions">
+                        <a href="#contact" class="hero__cta">Discuss a contract</a>
+                        <a href="#portfolio" class="hero__cta hero__cta--secondary">See selected work</a>
+                    </div>
                 </div>
                 <div class="hero__image-wrapper">
                     <picture>
                         <source srcset="assets/img/profile.webp" type="image/webp">
-                        <img src="assets/img/profile.png" alt="Bernards Gulbis, Senior Full-Stack Engineer" class="hero__image" width="280" height="280" fetchpriority="high">
+                        <img src="assets/img/profile.png" alt="Bernards Gulbis" class="hero__image" width="280" height="280" fetchpriority="high">
                     </picture>
                 </div>
             </div>
@@ -124,8 +133,13 @@
                 </div>
                 <div class="about reveal">
                     <div class="about__text">
-                        <p>I build software that institutions depend on: systems that carry regulatory weight, outlive the teams that build them, and can&rsquo;t be taken offline for a weekend. That has meant Latvia&rsquo;s national tax filing platform, a healthcare logistics platform rebuilt for the Swedish market, the patient records behind Norway&rsquo;s children&rsquo;s health stations &mdash; and now the scheduling behind a UK retailer&rsquo;s home visits.</p>
-                        <p>Most of what I&rsquo;m hired for is integration and modernization: making systems talk that were never designed to, and moving legacy platforms onto Azure without disrupting the people using them. I hold an MSc in Computer Science, apply Domain-Driven Design and Clean Architecture where they earn their keep, and work AI-assisted day to day &mdash; reviewing that output as critically as any other contributor&rsquo;s.</p>
+                        <p>I work with teams on business-critical .NET systems. Typical assignments include:</p>
+                        <ul class="about__services" role="list">
+                            <li>Modernizing legacy .NET Framework applications and moving established platforms to modern .NET and Azure.</li>
+                            <li>Integrating APIs, identity providers and external services with existing systems.</li>
+                            <li>Building and extending .NET and React applications on Azure.</li>
+                        </ul>
+                        <p>I hold an MSc in Computer Science and review AI-assisted work with the same care as any other code.</p>
                     </div>
                     <div class="about__stats stagger">
                         <div class="stat-card">
@@ -141,12 +155,104 @@
             </div>
         </section>
 
+        <!-- Portfolio / Projects -->
+        <section class="section section--alt" id="portfolio">
+            <div class="container">
+                <div class="section__header reveal">
+                    <h2 class="section__title">Selected work</h2>
+                    <p class="section__subtitle">My contribution to production systems across the UK, Norway, Sweden and Latvia</p>
+                </div>
+                <div class="projects">
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">Tapi Home Visits Scheduling</h3>
+                        <p class="project-card__description">Home Visits scheduling for Tapi Carpets &amp; Floors in the UK.</p>
+                        <dl class="project-card__details">
+                            <dt>Challenge</dt>
+                            <dd>Coordinate appointments and call centre scheduling across the UK showroom network.</dd>
+                            <dt>My contribution</dt>
+                            <dd>Building appointment diaries and the call centre application on Azure with .NET 11 and React.</dd>
+                            <dt>Current status</dt>
+                            <dd>Scheduling for the UK store network. Skedulo route optimization is live in production.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">UK-wide store network</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">Azure</span>
+                            <span class="tag">.NET 11</span>
+                            <span class="tag">Scheduling</span>
+                        </div>
+                        <a class="project-card__link" href="https://www.tapi.co.uk/book-a-home-visit" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
+                    </div>
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">Norwegian Children&rsquo;s Clinic Platform</h3>
+                        <p class="project-card__description">Patient records and pediatric workflows for Norway&rsquo;s children&rsquo;s health stations.</p>
+                        <dl class="project-card__details">
+                            <dt>Challenge</dt>
+                            <dd>Connect clinical workflows to national patient data and healthcare services.</dd>
+                            <dt>My contribution</dt>
+                            <dd>Delivered integrations with Helsenorge, the population registry and DIPS Interactor, plus federated sign-in.</dd>
+                            <dt>Result</dt>
+                            <dd>Automated laboratory and radiology reporting, connected prenatal records and uninterrupted patient identification.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">National healthcare integrations</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">.NET</span>
+                            <span class="tag">Enterprise Integration</span>
+                            <span class="tag">Healthcare Interoperability</span>
+                        </div>
+                        <a class="project-card__link" href="https://minflyt.no/journalsystem/helsestasjon" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
+                    </div>
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">WebSesam (now Publitech Logistik &amp; Lager)</h3>
+                        <p class="project-card__description">Modernization of a legacy healthcare logistics platform for the Swedish market.</p>
+                        <dl class="project-card__details">
+                            <dt>Challenge</dt>
+                            <dd>Replace a legacy application with a modern, responsive platform.</dd>
+                            <dt>My contribution</dt>
+                            <dd>Rebuilt WebSesam with Angular and .NET Core, modernizing the legacy application.</dd>
+                            <dt>Result</dt>
+                            <dd>A new application delivered to the Swedish market, with the platform migrated from .NET Framework to .NET Core.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">Product reach: 90% market share in Sweden</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">.NET Core</span>
+                            <span class="tag">Legacy Modernization</span>
+                            <span class="tag">Architecture</span>
+                        </div>
+                        <a class="project-card__link" href="https://publitech.se/logistiksystem" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
+                    </div>
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">Electronic Declaration System (Latvia)</h3>
+                        <dl class="project-card__details">
+                            <dt>Context</dt>
+                            <dd>Latvia&rsquo;s national platform for submitting and processing tax declarations.</dd>
+                            <dt>My contribution</dt>
+                            <dd>During my role at Exigen Services (2012&ndash;2018), I co-developed and maintained the system for Latvia&rsquo;s State Revenue Service.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">National tax filing platform</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">.NET</span>
+                            <span class="tag">Government Infrastructure</span>
+                        </div>
+                        <a class="project-card__link" href="https://www.vid.gov.lv/en/electronic-declaration-system-eds" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Skills -->
-        <section class="section section--alt" id="skills">
+        <section class="section" id="skills">
             <div class="container">
                 <div class="section__header reveal">
                     <h2 class="section__title">Skills</h2>
-                    <p class="section__subtitle">Technologies and tools I work with daily</p>
+                    <p class="section__subtitle">Technologies and practices I work with</p>
                 </div>
                 <div class="skills stagger">
                     <!-- Backend & Data -->
@@ -162,7 +268,7 @@
                         </div>
                         <div class="skill-category__tags">
                             <span class="tag">C#</span>
-                            <span class="tag">.NET 10</span>
+                            <span class="tag">.NET 11</span>
                             <span class="tag">ASP.NET Core</span>
                             <span class="tag">Entity Framework Core</span>
                             <span class="tag">SQL Server</span>
@@ -254,69 +360,6 @@
             </div>
         </section>
 
-        <!-- Portfolio / Projects -->
-        <section class="section" id="portfolio">
-            <div class="container">
-                <div class="section__header reveal">
-                    <h2 class="section__title">Portfolio</h2>
-                    <p class="section__subtitle">Systems in production across the UK, Norway, Sweden and Latvia</p>
-                </div>
-                <div class="projects stagger">
-                    <div class="project-card">
-                        <h3 class="project-card__title">Tapi Home Visits Scheduling</h3>
-                        <p class="project-card__description">Appointment diaries and call centre scheduling for the Home Visits service at Tapi Carpets &amp; Floors &mdash; with route optimization now rolling out.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">Nationwide UK store network</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">Azure</span>
-                            <span class="tag">.NET 10</span>
-                            <span class="tag">Scheduling</span>
-                        </div>
-                        <a class="project-card__link" href="https://www.tapi.co.uk/book-a-home-visit" target="_blank" rel="noopener noreferrer">View Project <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
-                    </div>
-                    <div class="project-card">
-                        <h3 class="project-card__title">Norwegian Children&rsquo;s Clinic Platform</h3>
-                        <p class="project-card__description">Mission-critical pediatric workflows for Norway&rsquo;s children&rsquo;s health stations &mdash; automated laboratory and radiology reporting, national population registry synchronization, and the Digital Pregnancy Card integration with Helsenorge.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">National deployment in Norway</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET</span>
-                            <span class="tag">Enterprise Integration</span>
-                            <span class="tag">Healthcare Interoperability</span>
-                        </div>
-                        <a class="project-card__link" href="https://minflyt.no/journalsystem/helsestasjon" target="_blank" rel="noopener noreferrer">View Project <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
-                    </div>
-                    <div class="project-card">
-                        <h3 class="project-card__title">WebSesam Healthcare Logistics</h3>
-                        <p class="project-card__description">Rebuilt a legacy healthcare logistics platform into a modern .NET Core and Angular application, delivering a new product to the Swedish market.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">Achieved 90% market share in Sweden</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET Core</span>
-                            <span class="tag">Legacy Modernization</span>
-                            <span class="tag">Architecture</span>
-                        </div>
-                        <a class="project-card__link" href="https://publitech.se/logistiksystem" target="_blank" rel="noopener noreferrer">View Project <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
-                    </div>
-                    <div class="project-card">
-                        <h3 class="project-card__title">Electronic Declaration System (Latvia)</h3>
-                        <p class="project-card__description">The national platform for submitting and processing tax declarations, built for Latvia&rsquo;s State Revenue Service.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">Used by every Latvian taxpayer and employer</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET</span>
-                            <span class="tag">Government Infrastructure</span>
-                        </div>
-                        <a class="project-card__link" href="https://www.vid.gov.lv/en/electronic-declaration-system-eds" target="_blank" rel="noopener noreferrer">View Project <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Experience -->
         <section class="section section--alt" id="experience">
             <div class="container">
@@ -333,8 +376,9 @@
                             <span class="timeline__company">Tapi Carpets &amp; Floors (UK) &middot; Riga, Latvia (Remote)<small class="timeline__engagement">contract via Gulbis Solutions</small></span>
                             <ul class="timeline__highlights" role="list">
                                 <li>Building the appointment diaries and call centre application for the Home Visits department across the UK showroom network.</li>
-                                <li>Piloting routing integration with the <a href="https://www.skedulo.com/" target="_blank" rel="noopener noreferrer">Skedulo<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> field service scheduling platform, feeding optimized daily routes through to consultants in the field.</li>
-                                <li>Delivering on Azure with .NET 10, Entity Framework Core, and React, managed through Azure DevOps.</li>
+                                <li>Delivered routing integration with the <a href="https://www.skedulo.com/" target="_blank" rel="noopener noreferrer">Skedulo<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> field service scheduling platform, feeding optimized daily routes through to consultants in the field.</li>
+                                <li>Delivering on Azure with .NET 11, Entity Framework Core, and React, managed through Azure DevOps.</li>
+                                <li>Developing an agentic software factory with custom agent skills and test-driven development (TDD) workflows.</li>
                             </ul>
                         </div>
                     </div>
@@ -362,7 +406,7 @@
                             <span class="timeline__company">Visma Publitech (Sweden) &middot; Riga, Latvia (Hybrid)</span>
                             <ul class="timeline__highlights" role="list">
                                 <li>Built a real-time warehouse data dashboard using React and .NET API.</li>
-                                <li>Rewrote the legacy WebSesam application into a modern, responsive Angular and .NET SPA&mdash;achieving 90% market share in Sweden.</li>
+                                <li>Rewrote the legacy WebSesam application into a modern, responsive Angular and .NET SPA for the Swedish market.</li>
                                 <li>Delivered the modernization from .NET Framework to .NET Core.</li>
                             </ul>
                         </div>
@@ -435,31 +479,35 @@
                 </div>
                 <div class="credentials reveal">
                     <div class="credentials__group">
-                        <h3 class="credentials__heading">Certifications</h3>
+                        <h3 class="credentials__heading">Certifications &amp; training</h3>
                         <ul class="credentials__list" role="list">
                             <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/ssa684zrdvke" target="_blank" rel="noopener noreferrer">AI Capabilities and Limitations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/wrxrpf8wua36" target="_blank" rel="noopener noreferrer">AI Fluency: Framework &amp; Foundations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/qh86m37kmm6q" target="_blank" rel="noopener noreferrer">Introduction to Agent Skills (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/srx2nott9ah3" target="_blank" rel="noopener noreferrer">Introduction to Subagents (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/ytcch4j3did5" target="_blank" rel="noopener noreferrer">Claude Code in Action (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/4d2aqej3r458" target="_blank" rel="noopener noreferrer">Claude Code 101 (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                <details class="credentials__training">
+                                    <summary>
+                                        <span class="credentials__year">2026</span>
+                                        <span class="credentials__training-label">Anthropic &mdash; AI-assisted development training <svg class="credentials__chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"></polyline></svg></span>
+                                    </summary>
+                                    <ul class="credentials__list" role="list">
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/ssa684zrdvke" target="_blank" rel="noopener noreferrer">AI Capabilities and Limitations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/wrxrpf8wua36" target="_blank" rel="noopener noreferrer">AI Fluency: Framework &amp; Foundations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/qh86m37kmm6q" target="_blank" rel="noopener noreferrer">Introduction to Agent Skills (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/srx2nott9ah3" target="_blank" rel="noopener noreferrer">Introduction to Subagents (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/ytcch4j3did5" target="_blank" rel="noopener noreferrer">Claude Code in Action (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/4d2aqej3r458" target="_blank" rel="noopener noreferrer">Claude Code 101 (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                        </li>
+                                    </ul>
+                                </details>
                             </li>
                             <li>
                                 <span class="credentials__year">2025</span>
@@ -497,7 +545,10 @@
                             </li>
                             <li>
                                 <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://portfolio-tracker-v4.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio Tracker &mdash; investment tracking<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                <div class="credentials__project">
+                                    <a class="credentials__name" href="https://portfolio-tracker-v4.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio Tracker<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>
+                                    <p class="credentials__description">Investment tracking with USD/EUR valuations, time-weighted returns benchmarked against the S&amp;P 500, and CSV imports with preview and duplicate detection. Built with React, TypeScript and Python/FastAPI.</p>
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -518,8 +569,9 @@
         <section class="section section--alt" id="contact">
             <div class="container">
                 <div class="section__header reveal">
-                    <h2 class="section__title">Let&rsquo;s Connect</h2>
+                    <h2 class="section__title">Let&rsquo;s discuss your project</h2>
                     <p class="section__subtitle">Available for contract and consultancy engagements, remote across the EU and UK. Happy to talk about .NET and Azure platform work, legacy modernization, or systems integration.</p>
+                    <p class="contact__prompt">Tell me about the system or problem you need help with, and your preferred timeframe.</p>
                 </div>
                 <div class="contact stagger">
                     <a href="mailto:bernards.gulbis@gmail.com" class="contact__link">
@@ -549,6 +601,7 @@
                         <span class="sr-only">(opens in new tab)</span>
                     </a>
                 </div>
+                <p class="contact__business">Contracting through SIA &ldquo;Gulbis Solutions&rdquo;. <a href="https://www.exali.com/en-lv/seal/GulbisSolutions" target="_blank" rel="noopener noreferrer">Verify professional indemnity insurance<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a></p>
             </div>
         </section>
     </main>

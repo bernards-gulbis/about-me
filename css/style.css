@@ -28,8 +28,8 @@ html {
     --text-primary: #2D1B14;
     --text-secondary: #6B4C3B;
     --accent: #BE4928;
-    --gradient-start: #C04A2E;
-    --gradient-end: #D07540;
+    --gradient-start: #A53D25;
+    --gradient-end: #B74B2B;
     --nav-bg: rgba(255, 248, 240, 0.95);
     --card-bg: #FFFFFF;
     --card-shadow: rgba(45, 27, 20, 0.08);
@@ -45,8 +45,8 @@ html {
     --text-primary: #F5E6D8;
     --text-secondary: #C4A88E;
     --accent: #F07B5C;
-    --gradient-start: #C84E30;
-    --gradient-end: #F4845F;
+    --gradient-start: #A53D25;
+    --gradient-end: #B74B2B;
     --nav-bg: rgba(26, 18, 22, 0.95);
     --card-bg: #231A1F;
     --card-shadow: rgba(0, 0, 0, 0.3);
@@ -183,7 +183,7 @@ ul {
    ========================================================================== */
 
 .nav {
-    position: fixed;
+    position: relative;
     top: 0;
     left: 0;
     right: 0;
@@ -195,6 +195,11 @@ ul {
     padding: 0.875rem 0;
 }
 
+/* Keep navigation in the document until its controls have working handlers. */
+html.nav-enhanced .nav {
+    position: fixed;
+}
+
 .nav__inner {
     display: flex;
     align-items: center;
@@ -202,6 +207,7 @@ ul {
 }
 
 .nav__logo {
+    min-width: 0;
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--text-primary);
@@ -253,6 +259,7 @@ ul {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex-shrink: 0;
 }
 
 /* --- Theme toggle --- */
@@ -262,12 +269,16 @@ ul {
     border-radius: 50%;
     width: 40px;
     height: 40px;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     color: var(--text-secondary);
     transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+html.nav-enhanced .theme-toggle {
+    display: flex;
 }
 
 .theme-toggle:hover {
@@ -332,7 +343,12 @@ ul {
     border: none;
     cursor: pointer;
     color: var(--text-primary);
-    padding: 0.25rem;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0.5rem;
 }
 
 .hamburger__icon--close {
@@ -352,15 +368,12 @@ ul {
    ========================================================================== */
 
 .hero {
-    /* `dvh` second so it wins where supported: on mobile `100vh` measures the
-       viewport with browser chrome retracted, pushing the CTA below the fold.
-       Same pair as `#contact`. */
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: min(48rem, 100vh);
+    min-height: min(48rem, 100dvh);
     display: flex;
     align-items: center;
     background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-    padding-top: 4rem; /* offset for fixed nav */
+    padding: calc(var(--nav-offset) + 3rem) 0 5rem;
     position: relative;
 }
 
@@ -373,11 +386,19 @@ ul {
 
 .hero__content {
     flex: 1;
-    max-width: 600px;
+    min-width: 0;
+    max-width: 680px;
+}
+
+.hero__eyebrow {
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
 }
 
 .hero__title {
-    font-size: 3.5rem;
+    font-size: clamp(2.5rem, 4.4vw, 3.5rem);
     color: #FFFFFF;
     margin-bottom: 1rem;
     letter-spacing: -0.02em;
@@ -385,9 +406,22 @@ ul {
 
 .hero__tagline {
     font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 1.25rem;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
     line-height: 1.5;
+}
+
+.hero__proof {
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
 }
 
 /* Availability pill. Sits on the gradient, so it is styled with translucent
@@ -400,8 +434,8 @@ ul {
     gap: 0.5rem;
     width: fit-content;
     padding: 0.375rem 0.875rem;
-    margin-bottom: 2rem;
-    background: rgba(255, 255, 255, 0.15);
+    margin-bottom: 1.5rem;
+    background: rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 20px;
     color: #FFFFFF;
@@ -426,6 +460,8 @@ ul {
     font-weight: 600;
     font-size: 1rem;
     border-radius: 8px;
+    border: 1px solid #FFFFFF;
+    text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -434,10 +470,24 @@ ul {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
+.hero__cta--secondary {
+    background: transparent;
+    color: #FFFFFF;
+}
+
+.hero__cta--secondary:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.hero a:focus-visible {
+    outline-color: #FFFFFF;
+    outline-offset: 4px;
+}
+
 .hero__image-wrapper {
     flex-shrink: 0;
-    width: 280px;
-    height: 280px;
+    width: 240px;
+    height: 240px;
     border-radius: 50%;
     overflow: hidden;
     border: 4px solid rgba(255, 255, 255, 0.4);
@@ -451,10 +501,7 @@ ul {
     object-position: center top;
 }
 
-/* Scroll cue. The hero is a full 100vh with nothing peeking past the fold, so
-   this marks the edge without competing with the CTA. Sits on the gradient, so
-   it uses translucent white like `.hero__availability` instead of the theme
-   tokens. `.hero` is already `position: relative`. */
+/* A quiet cue for the next section on roomy desktop viewports. */
 .hero__scroll-cue {
     position: absolute;
     bottom: 2rem;
@@ -469,8 +516,7 @@ ul {
     color: rgba(255, 255, 255, 0.85);
 }
 
-/* Below 1024px the hero stacks (image above text) and reaches the fold on its
-   own; on short viewports the cue would collide with the CTA. Hide it in both. */
+/* Hide the cue when the hero stacks or vertical space is limited. */
 @media (max-width: 1024px), (max-height: 700px) {
     .hero__scroll-cue {
         display: none;
@@ -497,6 +543,26 @@ ul {
     color: var(--text-primary);
     font-size: 1.1rem;
     font-weight: 500;
+}
+
+.about__services {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.about__services li {
+    padding-inline-start: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.about__services li:last-child {
+    margin-bottom: 0;
+}
+
+.about__services li::marker {
+    color: var(--accent);
 }
 
 .about__stats {
@@ -633,7 +699,28 @@ ul {
     color: var(--text-secondary);
     font-size: 0.95rem;
     margin-bottom: 1rem;
-    flex-grow: 1;
+}
+
+.project-card__details {
+    display: grid;
+    gap: 0.375rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.project-card__details dt {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.project-card__details dd {
+    color: var(--text-secondary);
+    margin: 0 0 0.625rem;
+}
+
+.project-card__details dd:last-child {
+    margin-bottom: 0;
 }
 
 .project-card__impact {
@@ -851,6 +938,61 @@ a.credentials__name:hover {
     text-decoration: underline;
 }
 
+.credentials__project {
+    flex: 1;
+    min-width: 0;
+}
+
+.credentials__project .credentials__name {
+    max-width: 100%;
+    font-weight: 600;
+}
+
+.credentials__description {
+    margin: 0.5rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.credentials__training {
+    width: 100%;
+}
+
+.credentials__training summary {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    color: var(--accent);
+    font-size: 0.925rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.credentials__training summary::-webkit-details-marker {
+    display: none;
+}
+
+.credentials__training-label {
+    min-width: 0;
+}
+
+.credentials__chevron {
+    display: inline-block;
+    vertical-align: -0.125em;
+    transition: transform 0.2s ease;
+}
+
+.credentials__training[open] .credentials__chevron {
+    transform: rotate(90deg);
+}
+
+.credentials__training > .credentials__list {
+    margin-top: 0.75rem;
+    padding-inline-start: 4.25rem;
+}
+
 /* ==========================================================================
    Contact
    ========================================================================== */
@@ -900,6 +1042,26 @@ a.credentials__name:hover {
 .contact__value {
     color: var(--text-secondary);
     font-size: 0.875rem;
+}
+
+.contact__prompt {
+    max-width: 42rem;
+    margin: 1rem auto 0;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.contact__business {
+    margin: 2rem auto 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.contact__business a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -970,7 +1132,8 @@ a:hover .external-link-icon {
    ========================================================================== */
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
@@ -998,35 +1161,42 @@ button:focus-visible {
    Scroll Reveal Animations
    ========================================================================== */
 
-.reveal {
+.reveal,
+.stagger > * {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hide content only after the observer has successfully registered it. */
+html.reveal-enabled .reveal {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.reveal.visible {
+html.reveal-enabled .reveal.visible {
     opacity: 1;
     transform: translateY(0);
 }
 
 /* Stagger children (skill categories, project cards, stat cards, contact links) */
-.stagger > * {
+html.reveal-enabled .stagger > * {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.stagger.visible > *:nth-child(1) { transition-delay: 0ms; }
-.stagger.visible > *:nth-child(2) { transition-delay: 50ms; }
-.stagger.visible > *:nth-child(3) { transition-delay: 100ms; }
-.stagger.visible > *:nth-child(4) { transition-delay: 150ms; }
-.stagger.visible > *:nth-child(5) { transition-delay: 200ms; }
+html.reveal-enabled .stagger.visible > *:nth-child(1) { transition-delay: 0ms; }
+html.reveal-enabled .stagger.visible > *:nth-child(2) { transition-delay: 50ms; }
+html.reveal-enabled .stagger.visible > *:nth-child(3) { transition-delay: 100ms; }
+html.reveal-enabled .stagger.visible > *:nth-child(4) { transition-delay: 150ms; }
+html.reveal-enabled .stagger.visible > *:nth-child(5) { transition-delay: 200ms; }
 /* `n+6` rather than a literal 6 so containers longer than six children (the
    timeline already has seven) cap at the last delay instead of falling
    through to 0ms and revealing out of order. */
-.stagger.visible > *:nth-child(n+6) { transition-delay: 250ms; }
+html.reveal-enabled .stagger.visible > *:nth-child(n+6) { transition-delay: 250ms; }
 
-.stagger.visible > * {
+html.reveal-enabled .stagger.visible > * {
     opacity: 1;
     transform: translateY(0);
 }
@@ -1045,11 +1215,20 @@ button:focus-visible {
 
     .hero__inner {
         flex-direction: column;
+        gap: 1.75rem;
         text-align: center;
     }
 
     .hero__content {
-        max-width: 100%;
+        max-width: 680px;
+    }
+
+    .hero__proof {
+        margin-inline: auto;
+    }
+
+    .hero__actions {
+        justify-content: center;
     }
 
     /* `.hero__inner` centres its text here; the pill is a shrink-wrapped
@@ -1059,8 +1238,8 @@ button:focus-visible {
     }
 
     .hero__image-wrapper {
-        width: 220px;
-        height: 220px;
+        width: 160px;
+        height: 160px;
         order: -1;
     }
 
@@ -1092,11 +1271,32 @@ button:focus-visible {
     }
 
     /* --- Mobile Nav --- */
-    .hamburger {
-        display: block;
+    .nav__inner {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .nav__logo {
+        flex: 1 1 auto;
+        white-space: normal;
     }
 
     .nav__links {
+        order: 1;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+    }
+
+    html.nav-enhanced .nav__inner {
+        flex-wrap: nowrap;
+    }
+
+    html.nav-enhanced .hamburger {
+        display: flex;
+    }
+
+    html.nav-enhanced .nav__links {
         display: none;
         position: absolute;
         top: 100%;
@@ -1106,17 +1306,32 @@ button:focus-visible {
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         flex-direction: column;
+        flex-wrap: nowrap;
         padding: 1rem 1.5rem 1.5rem;
         gap: 0;
         border-bottom: 1px solid var(--border-color);
+        /* Match top:100% to subtract the actual header height, including a
+           wrapped name, rather than assuming the header is always one line. */
+        max-height: calc(100vh - 100%);
+        max-height: calc(100dvh - 100%);
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
-    .nav__links.open {
+    html.nav-enhanced .nav__links.open {
         display: flex;
+    }
+
+    html.nav-enhanced .nav__links > li {
+        flex-shrink: 0;
     }
 
     .nav__link {
         display: block;
+        padding: 0.5rem 0;
+    }
+
+    html.nav-enhanced .nav__link {
         padding: 0.75rem 0;
         font-size: 1.1rem;
         border-bottom: 1px solid var(--border-color);
@@ -1131,8 +1346,22 @@ button:focus-visible {
     }
 
     /* --- Mobile Hero --- */
+    .hero {
+        min-height: 0;
+        padding: calc(var(--nav-offset) + 1.5rem) 0 3rem;
+    }
+
+    html:not(.nav-enhanced) .hero {
+        padding-top: 1.5rem;
+    }
+
     .hero__title {
-        font-size: 2rem;
+        font-size: clamp(2rem, 6vw, 2.75rem);
+    }
+
+    .hero__eyebrow {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
     }
 
     .hero__tagline {
@@ -1140,8 +1369,16 @@ button:focus-visible {
     }
 
     .hero__image-wrapper {
-        width: 180px;
-        height: 180px;
+        width: 112px;
+        height: 112px;
+    }
+
+    .hero__cta {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .project-card {
+        padding: 1.5rem;
     }
 
     /* --- Mobile Skills --- */
@@ -1190,6 +1427,46 @@ button:focus-visible {
    ========================================================================== */
 
 @media (max-width: 480px) {
+    .nav {
+        padding: 0.625rem 0;
+    }
+
+    .nav__inner {
+        padding-inline: 1rem;
+        column-gap: 0.5rem;
+    }
+
+    .nav__logo {
+        font-size: 1.0625rem;
+        line-height: 1.2;
+    }
+
+    .nav__actions {
+        gap: 0.25rem;
+    }
+
+    .lang-toggle {
+        gap: 0.125rem;
+        margin-right: 0;
+    }
+
+    .lang-toggle__link {
+        padding-inline: 0.2rem;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+    }
+
+    .hero__availability {
+        text-align: left;
+        border-radius: 12px;
+    }
+
+    .hero__proof {
+        font-size: 0.875rem;
+    }
+
     .about__stats {
         grid-template-columns: 1fr;
         gap: 0.75rem;
@@ -1221,7 +1498,11 @@ button:focus-visible {
     }
 
     .reveal,
-    .stagger > * {
+    .stagger > *,
+    html.reveal-enabled .reveal,
+    html.reveal-enabled .reveal.visible,
+    html.reveal-enabled .stagger > *,
+    html.reveal-enabled .stagger.visible > * {
         opacity: 1;
         transform: none;
         transition: none;

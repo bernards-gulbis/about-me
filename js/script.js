@@ -19,18 +19,20 @@
         );
     }
 
-    // Sync aria-label on load. The inline <head> script already resolved
-    // stored-vs-system preference and wrote it to the element, so read it back
-    // rather than re-deriving it - re-reading localStorage here would duplicate
-    // that rule and, if storage is blocked, throw and abort the whole IIFE.
+    // The inline head script already resolved the theme. Reuse that value
+    // rather than reading optional browser storage again.
     setTheme(htmlElement.getAttribute('data-theme'));
 
     themeToggle.addEventListener('click', function () {
         const newTheme = htmlElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         htmlElement.classList.add('transitioning');
         setTheme(newTheme);
-        localStorage.setItem(THEME_KEY, newTheme);
         setTimeout(function () { htmlElement.classList.remove('transitioning'); }, 350);
+        try {
+            localStorage.setItem(THEME_KEY, newTheme);
+        } catch (error) {
+            // The toggle still works when the browser disallows persistence.
+        }
     });
 
     /* --- Hamburger Menu (Mobile) --- */
@@ -56,6 +58,9 @@
         const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
         setHamburgerExpanded(!isExpanded);
         navLinks.classList.toggle('open');
+        if (!isExpanded && navLinksAll.length) {
+            navLinksAll[0].focus();
+        }
     });
 
     // Close mobile menu when a nav link is clicked
@@ -68,7 +73,13 @@
     const desktopQuery = window.matchMedia('(min-width: 901px)');
     const onDesktopCross = function (e) {
         if (e.matches) {
+            const hamburgerHadFocus = document.activeElement === hamburger;
             closeMenu();
+            // The desktop layout hides this button. Keep keyboard focus on
+            // a visible navigation link instead of the hidden control.
+            if (hamburgerHadFocus && navLinksAll.length) {
+                navLinksAll[0].focus();
+            }
         }
     };
     // `addEventListener` on MediaQueryList is Safari 14+; fall back to the
@@ -89,23 +100,40 @@
 
     /* --- Scroll Reveal (Intersection Observer) --- */
 
-    const revealElements = document.querySelectorAll('.reveal, .stagger');
+    // Content is visible by default. Only enable hiding after every target
+    // has been registered, and leave navigation independent of animation.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        typeof IntersectionObserver === 'function') {
+        let revealObserver;
+        try {
+            const revealElements = document.querySelectorAll('.reveal, .stagger');
+            revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            });
 
-    const revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
+            revealElements.forEach(function (el) {
+                revealObserver.observe(el);
+            });
+            htmlElement.classList.add('reveal-enabled');
+        } catch (error) {
+            htmlElement.classList.remove('reveal-enabled');
+            if (revealObserver) {
+                try {
+                    revealObserver.disconnect();
+                } catch (cleanupError) {
+                    // Failed animation cleanup must not disable navigation.
+                }
             }
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    revealElements.forEach(function (el) {
-        revealObserver.observe(el);
-    });
+        }
+    }
 
     /* --- Active Nav Link Highlighting --- */
 
@@ -156,6 +184,9 @@
             ticking = true;
         }
     }, { passive: true });
+    // Keep navigation links usable and controls hidden until all navigation
+    // and theme handlers are ready. CSS supplies the layout without scripts.
+    htmlElement.classList.add('nav-enhanced');
     updateActiveNav();
 
 })();
