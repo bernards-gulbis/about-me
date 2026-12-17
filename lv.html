@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bernards Gulbis - Vecākais full-stack programmētājs, kas līgumdarbus veic caur Gulbis Solutions. .NET 10, C#, React, TypeScript un Azure. Pieejams līgumdarbiem attālināti ES un Lielbritānijā.">
-    <title>Bernards Gulbis | Vecākais full-stack programmētājs</title>
+    <meta name="description" content="Bernards Gulbis - Vecākais .NET un Azure izstrādātājs līgumdarbiem. Mantoto platformu modernizācija un kritiski svarīgu sistēmu integrācija caur Gulbis Solutions. Attālināti ES un Lielbritānijā.">
+    <title>Bernards Gulbis | Vecākais .NET un Azure izstrādātājs</title>
     <link rel="canonical" href="https://bg.id.lv/lv.html">
     <link rel="alternate" hreflang="en" href="https://bg.id.lv/index.html">
     <link rel="alternate" hreflang="lv" href="https://bg.id.lv/lv.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bg.id.lv/lv.html">
-    <meta property="og:title" content="Bernards Gulbis | Vecākais full-stack programmētājs">
-    <meta property="og:description" content="Vecākais full-stack programmētājs, kas līgumdarbus veic caur Gulbis Solutions. .NET 10, C#, React, TypeScript un Azure. Pieejams līgumdarbiem attālināti ES un Lielbritānijā.">
+    <meta property="og:title" content="Bernards Gulbis | Vecākais .NET un Azure izstrādātājs">
+    <meta property="og:description" content="Bernards Gulbis - Vecākais .NET un Azure izstrādātājs līgumdarbiem. Mantoto platformu modernizācija un kritiski svarīgu sistēmu integrācija caur Gulbis Solutions. Attālināti ES un Lielbritānijā.">
     <meta property="og:image" content="https://bg.id.lv/assets/img/profile.png">
     <meta property="og:locale" content="lv_LV">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Bernards Gulbis | Vecākais full-stack programmētājs">
-    <meta name="twitter:description" content="Vecākais full-stack programmētājs, kas līgumdarbus veic caur Gulbis Solutions. .NET 10, C#, React, TypeScript un Azure. Pieejams līgumdarbiem attālināti ES un Lielbritānijā.">
+    <meta name="twitter:title" content="Bernards Gulbis | Vecākais .NET un Azure izstrādātājs">
+    <meta name="twitter:description" content="Bernards Gulbis - Vecākais .NET un Azure izstrādātājs līgumdarbiem. Mantoto platformu modernizācija un kritiski svarīgu sistēmu integrācija caur Gulbis Solutions. Attālināti ES un Lielbritānijā.">
     <meta name="twitter:image" content="https://bg.id.lv/assets/img/profile.png">
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +27,16 @@
     <!-- `defer` keeps end-of-parse execution but lets the preload scanner fetch
          it immediately, rather than only after ~50 KB of HTML is parsed. -->
     <script defer src="js/script.js"></script>
-    <noscript><style>.reveal, .stagger > * { opacity: 1 !important; transform: none !important; }</style></noscript>
     <script>
     (function() {
-        const t = localStorage.getItem('bg-portfolio-theme') ||
-            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', t);
+        let theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+            const savedTheme = localStorage.getItem('bg-portfolio-theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
+        } catch (error) {
+            // Storage is optional; keep the system preference when unavailable.
+        }
+        document.documentElement.setAttribute('data-theme', theme);
     })();
     </script>
 </head>
@@ -45,8 +49,8 @@
             <a href="#hero" class="nav__logo">Bernards Gulbis</a>
             <ul class="nav__links" id="navLinks" role="list">
                 <li><a href="#about" class="nav__link">Par mani</a></li>
+                <li><a href="#portfolio" class="nav__link">Projekti</a></li>
                 <li><a href="#skills" class="nav__link">Prasmes</a></li>
-                <li><a href="#portfolio" class="nav__link">Portfolio</a></li>
                 <li><a href="#experience" class="nav__link">Pieredze</a></li>
                 <li><a href="#credentials" class="nav__link">Kvalifikācija</a></li>
                 <li><a href="#contact" class="nav__link">Kontakti</a></li>
@@ -98,15 +102,20 @@
         <section class="hero" id="hero">
             <div class="hero__inner container">
                 <div class="hero__content">
-                    <h1 class="hero__title">Bernards Gulbis</h1>
-                    <p class="hero__tagline">Vecākais full-stack programmētājs | .NET 10, C#, React, TypeScript</p>
+                    <p class="hero__eyebrow">Bernards Gulbis</p>
+                    <h1 class="hero__title">Vecākais .NET un Azure izstrādātājs</h1>
+                    <p class="hero__tagline">Modernizēju mantotās platformas un integrēju darbībai kritiski svarīgas sistēmas.</p>
+                    <p class="hero__proof">Vairāk nekā 15 gadu pieredze programmatūras izstrādē veselības aprūpei, valsts pārvaldei un mazumtirdzniecībai.</p>
                     <p class="hero__availability">Pieejams līgumdarbiem &middot; Attālināti (ES un Lielbritānija)</p>
-                    <a href="#contact" class="hero__cta">Sazināties</a>
+                    <div class="hero__actions">
+                        <a href="#contact" class="hero__cta">Pārrunāt sadarbību</a>
+                        <a href="#portfolio" class="hero__cta hero__cta--secondary">Apskatīt projektus</a>
+                    </div>
                 </div>
                 <div class="hero__image-wrapper">
                     <picture>
                         <source srcset="assets/img/profile.webp" type="image/webp">
-                        <img src="assets/img/profile.png" alt="Bernards Gulbis, vecākais full-stack programmētājs" class="hero__image" width="280" height="280" fetchpriority="high">
+                        <img src="assets/img/profile.png" alt="Bernards Gulbis" class="hero__image" width="280" height="280" fetchpriority="high">
                     </picture>
                 </div>
             </div>
@@ -124,8 +133,13 @@
                 </div>
                 <div class="about reveal">
                     <div class="about__text">
-                        <p>Veidoju programmatūru, uz kuru paļaujas iestādes: sistēmas ar regulatīvu nozīmi, kas kalpo ilgāk nekā komandas, kuras tās izveidojušas, un kuras nevar vienkārši uz nedēļas nogali atslēgt. Tā ir bijusi Latvijas valsts nodokļu deklarēšanas platforma, veselības aprūpes loģistikas platforma, kas pārbūvēta Zviedrijas tirgum, pacientu dati Norvēģijas bērnu veselības stacijās &mdash; un tagad plānošana kāda Lielbritānijas mazumtirgotāja mājas vizītēm.</p>
-                        <p>Lielākoties mani piesaista integrācijai un modernizācijai: panākt, lai savstarpēji sarunājas sistēmas, kas tam nekad nav bijušas paredzētas, un pārcelt mantotās platformas uz Azure, netraucējot cilvēkiem, kuri tās lieto. Man ir maģistra grāds datorzinātnēs, domēnvadītās izstrādes (DDD) un Tīrās arhitektūras principus piemēroju tur, kur tie sevi attaisno, un ikdienā strādāju ar mākslīgā intelekta atbalstu &mdash; tā rezultātus pārskatot tikpat kritiski kā jebkura cita līdzstrādnieka darbu.</p>
+                        <p>Strādāju kopā ar komandām pie darbībai kritiski svarīgām .NET sistēmām. Tipiski uzdevumi ir:</p>
+                        <ul class="about__services" role="list">
+                            <li>Mantoto .NET Framework lietotņu modernizācija un pārcelšana uz mūsdienīgu .NET un Azure vidi.</li>
+                            <li>API, identitātes nodrošinātāju un ārējo pakalpojumu integrācija ar esošām sistēmām.</li>
+                            <li>.NET un React lietotņu izstrāde un pilnveide Azure vidē.</li>
+                        </ul>
+                        <p>Man ir maģistra grāds datorzinātnēs. Ar MI atbalstu veidoto kodu pārskatu tikpat rūpīgi kā jebkuru citu kodu.</p>
                     </div>
                     <div class="about__stats stagger">
                         <div class="stat-card">
@@ -134,19 +148,111 @@
                         </div>
                         <div class="stat-card">
                             <span class="stat-card__number">4</span>
-                            <span class="stat-card__label">Valstis ar ieviestām aktīvām sistēmām</span>
+                            <span class="stat-card__label">Valstis, kurās izmanto šīs sistēmas</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Portfolio / Projects -->
+        <section class="section section--alt" id="portfolio">
+            <div class="container">
+                <div class="section__header reveal">
+                    <h2 class="section__title">Izvēlētie projekti</h2>
+                    <p class="section__subtitle">Mans ieguldījums sistēmās, ko izmanto Lielbritānijā, Norvēģijā, Zviedrijā un Latvijā</p>
+                </div>
+                <div class="projects">
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">Tapi mājas vizīšu plānošana</h3>
+                        <p class="project-card__description">Mājas vizīšu plānošana Tapi Carpets &amp; Floors Lielbritānijā.</p>
+                        <dl class="project-card__details">
+                            <dt>Uzdevums</dt>
+                            <dd>Koordinēt tikšanās un zvanu centra plānošanu visā Lielbritānijas veikalu tīklā.</dd>
+                            <dt>Mans ieguldījums</dt>
+                            <dd>Izstrādāju tikšanos kalendārus un zvanu centra lietotni Azure vidē ar .NET 11 un React.</dd>
+                            <dt>Pašreizējais statuss</dt>
+                            <dd>Plānošana Lielbritānijas veikalu tīklam. Skedulo maršrutu optimizācija darbojas produkcijas vidē.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">Lielbritānijas veikalu tīkls</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">Azure</span>
+                            <span class="tag">.NET 11</span>
+                            <span class="tag">Plānošana</span>
+                        </div>
+                        <a class="project-card__link" href="https://www.tapi.co.uk/book-a-home-visit" target="_blank" rel="noopener noreferrer">Produkta vietne <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                    </div>
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">Norvēģijas bērnu klīnikas platforma</h3>
+                        <p class="project-card__description">Pacientu ieraksti un pediatrijas darbplūsmas Norvēģijas bērnu veselības stacijām.</p>
+                        <dl class="project-card__details">
+                            <dt>Uzdevums</dt>
+                            <dd>Savienot klīniskās darbplūsmas ar valsts pacientu datiem un veselības aprūpes pakalpojumiem.</dd>
+                            <dt>Mans ieguldījums</dt>
+                            <dd>Ieviesu integrācijas ar Helsenorge, iedzīvotāju reģistru un DIPS Interactor, kā arī vienotu pieteikšanos.</dd>
+                            <dt>Rezultāts</dt>
+                            <dd>Automatizēta laboratorijas un radioloģijas rezultātu piegāde, savienoti prenatālās aprūpes ieraksti un nepārtraukta pacientu identifikācija.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">Valsts veselības aprūpes integrācijas</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">.NET</span>
+                            <span class="tag">Sistēmu integrācija</span>
+                            <span class="tag">Veselības aprūpes sistēmu sadarbspēja</span>
+                        </div>
+                        <a class="project-card__link" href="https://minflyt.no/journalsystem/helsestasjon" target="_blank" rel="noopener noreferrer">Produkta vietne <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                    </div>
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">WebSesam (tagad Publitech Logistik &amp; Lager)</h3>
+                        <p class="project-card__description">Mantotas veselības aprūpes loģistikas platformas modernizācija Zviedrijas tirgum.</p>
+                        <dl class="project-card__details">
+                            <dt>Uzdevums</dt>
+                            <dd>Aizstāt mantotu lietotni ar mūsdienīgu, responsīvu platformu.</dd>
+                            <dt>Mans ieguldījums</dt>
+                            <dd>Pārbūvēju WebSesam ar Angular un .NET Core, modernizējot mantoto lietotni.</dd>
+                            <dt>Rezultāts</dt>
+                            <dd>Zviedrijas tirgum piegādāta jauna lietotne un īstenota platformas migrācija no .NET Framework uz .NET Core.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">Produkta tirgus daļa Zviedrijā: 90%</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">.NET Core</span>
+                            <span class="tag">Mantoto sistēmu modernizācija</span>
+                            <span class="tag">Arhitektūra</span>
+                        </div>
+                        <a class="project-card__link" href="https://publitech.se/logistiksystem" target="_blank" rel="noopener noreferrer">Produkta vietne <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                    </div>
+                    <div class="project-card reveal">
+                        <h3 class="project-card__title">Elektroniskās deklarēšanas sistēma (Latvija)</h3>
+                        <dl class="project-card__details">
+                            <dt>Konteksts</dt>
+                            <dd>Latvijas valsts platforma nodokļu deklarāciju iesniegšanai un apstrādei.</dd>
+                            <dt>Mans ieguldījums</dt>
+                            <dd>Strādājot Exigen Services (2012&ndash;2018), komandā piedalījos Valsts ieņēmumu dienesta sistēmas izstrādē un uzturēšanā.</dd>
+                        </dl>
+                        <div class="project-card__impact">
+                            <span class="project-card__metric">Valsts nodokļu deklarēšanas platforma</span>
+                        </div>
+                        <div class="project-card__tags">
+                            <span class="tag">.NET</span>
+                            <span class="tag">Valsts infrastruktūra</span>
+                        </div>
+                        <a class="project-card__link" href="https://www.vid.gov.lv/en/electronic-declaration-system-eds" target="_blank" rel="noopener noreferrer">Produkta vietne <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Skills -->
-        <section class="section section--alt" id="skills">
+        <section class="section" id="skills">
             <div class="container">
                 <div class="section__header reveal">
                     <h2 class="section__title">Prasmes</h2>
-                    <p class="section__subtitle">Tehnoloģijas un rīki, ar kuriem strādāju ikdienā</p>
+                    <p class="section__subtitle">Tehnoloģijas un pieejas, ar kurām strādāju</p>
                 </div>
                 <div class="skills stagger">
                     <!-- Backend & Data -->
@@ -162,7 +268,7 @@
                         </div>
                         <div class="skill-category__tags">
                             <span class="tag">C#</span>
-                            <span class="tag">.NET 10</span>
+                            <span class="tag">.NET 11</span>
                             <span class="tag">ASP.NET Core</span>
                             <span class="tag">Entity Framework Core</span>
                             <span class="tag">SQL Server</span>
@@ -254,69 +360,6 @@
             </div>
         </section>
 
-        <!-- Portfolio / Projects -->
-        <section class="section" id="portfolio">
-            <div class="container">
-                <div class="section__header reveal">
-                    <h2 class="section__title">Portfolio</h2>
-                    <p class="section__subtitle">Sistēmas ekspluatācijā Lielbritānijā, Norvēģijā, Zviedrijā un Latvijā</p>
-                </div>
-                <div class="projects stagger">
-                    <div class="project-card">
-                        <h3 class="project-card__title">Tapi mājas vizīšu plānošana</h3>
-                        <p class="project-card__description">Tikšanos kalendāri un zvanu centra plānošana Tapi Carpets &amp; Floors mājas vizīšu pakalpojumam &mdash; ar maršrutu optimizāciju, kas pašlaik tiek ieviesta.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">Visā Lielbritānijas veikalu tīklā</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">Azure</span>
-                            <span class="tag">.NET 10</span>
-                            <span class="tag">Plānošana</span>
-                        </div>
-                        <a class="project-card__link" href="https://www.tapi.co.uk/book-a-home-visit" target="_blank" rel="noopener noreferrer">Skatīt projektu <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                    </div>
-                    <div class="project-card">
-                        <h3 class="project-card__title">Norvēģijas bērnu klīnikas platforma</h3>
-                        <p class="project-card__description">Kritiski svarīgu pediatrijas darbplūsmu izstrāde Norvēģijas bērnu veselības stacijām &mdash; automatizēta laboratorijas un radioloģijas atskaišu sniegšana, valsts iedzīvotāju reģistra sinhronizācija un Digitālās grūtniecības kartes integrācija ar Helsenorge portālu.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">Ieviešana visā Norvēģijā</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET</span>
-                            <span class="tag">Sistēmu integrācija</span>
-                            <span class="tag">Veselības aprūpes sistēmu sadarbspēja</span>
-                        </div>
-                        <a class="project-card__link" href="https://minflyt.no/journalsystem/helsestasjon" target="_blank" rel="noopener noreferrer">Skatīt projektu <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                    </div>
-                    <div class="project-card">
-                        <h3 class="project-card__title">WebSesam veselības aprūpes loģistika</h3>
-                        <p class="project-card__description">Pārbūvēju mantotu veselības aprūpes loģistikas platformu par mūsdienu .NET Core un Angular lietotni, piegādājot jaunu produktu Zviedrijas tirgum.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">Sasniegta 90% tirgus daļa Zviedrijā</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET Core</span>
-                            <span class="tag">Mantoto sistēmu modernizācija</span>
-                            <span class="tag">Arhitektūra</span>
-                        </div>
-                        <a class="project-card__link" href="https://publitech.se/logistiksystem" target="_blank" rel="noopener noreferrer">Skatīt projektu <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                    </div>
-                    <div class="project-card">
-                        <h3 class="project-card__title">Elektroniskās deklarēšanas sistēma (Latvija)</h3>
-                        <p class="project-card__description">Valsts platforma nodokļu deklarāciju iesniegšanai un apstrādei, veidota Valsts ieņēmumu dienestam.</p>
-                        <div class="project-card__impact">
-                            <span class="project-card__metric">Izmanto visi Latvijas nodokļu maksātāji un darba devēji</span>
-                        </div>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET</span>
-                            <span class="tag">Valsts infrastruktūra</span>
-                        </div>
-                        <a class="project-card__link" href="https://www.vid.gov.lv/en/electronic-declaration-system-eds" target="_blank" rel="noopener noreferrer">Skatīt projektu <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Experience -->
         <section class="section section--alt" id="experience">
             <div class="container">
@@ -333,8 +376,9 @@
                             <span class="timeline__company">Tapi Carpets &amp; Floors (Lielbritānija) &middot; Rīga, Latvija (attālināti)<small class="timeline__engagement">līgumdarbs caur Gulbis Solutions</small></span>
                             <ul class="timeline__highlights" role="list">
                                 <li>Izstrādāju tikšanos kalendārus un zvanu centra lietotni mājas vizīšu nodaļai visā Lielbritānijas veikalu tīklā.</li>
-                                <li>Pilotprojektā izstrādāju maršrutēšanas integrāciju ar <a href="https://www.skedulo.com/" target="_blank" rel="noopener noreferrer">Skedulo<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a> izbraukuma darbu plānošanas platformu, nododot optimizētus ikdienas maršrutus konsultantiem darba vietās.</li>
-                                <li>Izstrādi veicu Azure vidē ar .NET 10, Entity Framework Core un React, procesu vadot Azure DevOps.</li>
+                                <li>Ieviesu maršrutēšanas integrāciju ar <a href="https://www.skedulo.com/" target="_blank" rel="noopener noreferrer">Skedulo<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a> izbraukuma darbu plānošanas platformu, nododot optimizētus ikdienas maršrutus izbraukuma konsultantiem.</li>
+                                <li>Izstrādi veicu Azure vidē ar .NET 11, Entity Framework Core un React, procesu vadot Azure DevOps.</li>
+                                <li>Veidoju aģentu vadītu programmatūras izstrādes vidi ar pielāgotām aģentu prasmēm un testu vadītas izstrādes (TDD) darbplūsmām.</li>
                             </ul>
                         </div>
                     </div>
@@ -362,7 +406,7 @@
                             <span class="timeline__company">Visma Publitech (Zviedrija) &middot; Rīga, Latvija (hibrīddarbs)</span>
                             <ul class="timeline__highlights" role="list">
                                 <li>Izstrādāju reāllaika noliktavas datu paneļa risinājumu, izmantojot React un .NET API.</li>
-                                <li>Pārrakstīju mantoto WebSesam lietotni par mūsdienu, responsīvu Angular un .NET SPA&mdash;sasniedzot 90% tirgus daļu Zviedrijā.</li>
+                                <li>Pārrakstīju mantoto WebSesam lietotni par mūsdienīgu, responsīvu Angular un .NET SPA Zviedrijas tirgum.</li>
                                 <li>Īstenoju modernizāciju no .NET Framework uz .NET Core.</li>
                             </ul>
                         </div>
@@ -435,31 +479,35 @@
                 </div>
                 <div class="credentials reveal">
                     <div class="credentials__group">
-                        <h3 class="credentials__heading">Sertifikāti</h3>
+                        <h3 class="credentials__heading">Sertifikāti un apmācības</h3>
                         <ul class="credentials__list" role="list">
                             <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/ssa684zrdvke" target="_blank" rel="noopener noreferrer">AI Capabilities and Limitations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/wrxrpf8wua36" target="_blank" rel="noopener noreferrer">AI Fluency: Framework &amp; Foundations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/qh86m37kmm6q" target="_blank" rel="noopener noreferrer">Introduction to Agent Skills (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/srx2nott9ah3" target="_blank" rel="noopener noreferrer">Introduction to Subagents (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/ytcch4j3did5" target="_blank" rel="noopener noreferrer">Claude Code in Action (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
-                            </li>
-                            <li>
-                                <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://verify.skilljar.com/c/4d2aqej3r458" target="_blank" rel="noopener noreferrer">Claude Code 101 (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                <details class="credentials__training">
+                                    <summary>
+                                        <span class="credentials__year">2026</span>
+                                        <span class="credentials__training-label">Anthropic &mdash; MI atbalstītas izstrādes apmācības <svg class="credentials__chevron" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"></polyline></svg></span>
+                                    </summary>
+                                    <ul class="credentials__list" role="list">
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/ssa684zrdvke" target="_blank" rel="noopener noreferrer">AI Capabilities and Limitations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/wrxrpf8wua36" target="_blank" rel="noopener noreferrer">AI Fluency: Framework &amp; Foundations (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/qh86m37kmm6q" target="_blank" rel="noopener noreferrer">Introduction to Agent Skills (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/srx2nott9ah3" target="_blank" rel="noopener noreferrer">Introduction to Subagents (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/ytcch4j3did5" target="_blank" rel="noopener noreferrer">Claude Code in Action (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                        </li>
+                                        <li>
+                                            <a class="credentials__name" href="https://verify.skilljar.com/c/4d2aqej3r458" target="_blank" rel="noopener noreferrer">Claude Code 101 (Anthropic)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                        </li>
+                                    </ul>
+                                </details>
                             </li>
                             <li>
                                 <span class="credentials__year">2025</span>
@@ -493,11 +541,17 @@
                         <ul class="credentials__list" role="list">
                             <li>
                                 <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://citofact.com" target="_blank" rel="noopener noreferrer">Citofact &mdash; balto zīmolu e-rēķini<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                <div class="credentials__project">
+                                    <a class="credentials__name" href="https://citofact.com" target="_blank" rel="noopener noreferrer">Citofact<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                    <p class="credentials__description">Rēķinu izrakstīšanas platforma ārštata speciālistiem un aģentūrām: pielāgojams zīmols, ZUGFeRD/Factur-X e-rēķini, komandu darbvietas un Stripe maksājumu integrācija. Veidota ar .NET, React un TypeScript.</p>
+                                </div>
                             </li>
                             <li>
                                 <span class="credentials__year">2026</span>
-                                <a class="credentials__name" href="https://portfolio-tracker-v4.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio Tracker &mdash; ieguldījumu portfeļa uzskaite<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                <div class="credentials__project">
+                                    <a class="credentials__name" href="https://portfolio-tracker-v4.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio Tracker<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a>
+                                    <p class="credentials__description">Ieguldījumu uzskaites lietotne ar portfeļa vērtību USD un EUR valūtā, laika svērtā ienesīguma salīdzinājumu ar S&amp;P 500 indeksu un CSV importu ar priekšskatījumu un dublikātu noteikšanu. Veidota ar React, TypeScript un Python/FastAPI.</p>
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -518,8 +572,9 @@
         <section class="section section--alt" id="contact">
             <div class="container">
                 <div class="section__header reveal">
-                    <h2 class="section__title">Sazināsimies</h2>
+                    <h2 class="section__title">Pārrunāsim jūsu projektu</h2>
                     <p class="section__subtitle">Pieejams līgumdarbiem un konsultāciju projektiem attālināti ES un Lielbritānijā. Labprāt pārrunāšu .NET un Azure platformu izstrādi, mantoto sistēmu modernizāciju vai sistēmu integrāciju.</p>
+                    <p class="contact__prompt">Pastāstiet par sistēmu vai problēmu, kuras risināšanā nepieciešama palīdzība, un vēlamo termiņu.</p>
                 </div>
                 <div class="contact stagger">
                     <a href="mailto:bernards.gulbis@gmail.com" class="contact__link">
@@ -549,6 +604,7 @@
                         <span class="sr-only">(atveras jaunā cilnē)</span>
                     </a>
                 </div>
+                <p class="contact__business">Līgumdarbus veicu caur SIA &bdquo;Gulbis Solutions&ldquo;. <a href="https://www.exali.com/en-lv/seal/GulbisSolutions" target="_blank" rel="noopener noreferrer">Pārbaudīt profesionālās atbildības apdrošināšanu<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(atveras jaunā cilnē)</span></a></p>
             </div>
         </section>
     </main>
