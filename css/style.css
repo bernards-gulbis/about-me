@@ -735,25 +735,18 @@ html.nav-enhanced .theme-toggle {
     margin-bottom: 0;
 }
 
-.project-card__impact {
-    margin-bottom: 1rem;
-}
-
-.project-card__metric {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-    color: #FFFFFF;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border-radius: 20px;
-}
-
 .project-card__tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: auto;
+}
+
+.project-card__description a,
+.project-card__details a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -928,6 +921,13 @@ html.nav-enhanced .theme-toggle {
 
 .timeline__highlights li:last-child {
     margin-bottom: 0;
+}
+
+.timeline__context {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
 }
 
 .timeline__highlights li::before {
