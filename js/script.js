@@ -115,7 +115,9 @@
                     }
                 });
             }, {
-                threshold: 0.15,
+                // Reveal on first intersection, even when a group is taller
+                // than the viewport at high zoom or on a small screen.
+                threshold: 0,
                 rootMargin: '0px 0px -50px 0px'
             });
 
@@ -139,9 +141,17 @@
 
     const nav = document.getElementById('nav');
 
+    // This is a disclosure menu, so Tab can leave it without being trapped.
+    // Close it once focus leaves the header so it cannot cover the next link.
+    nav.addEventListener('focusout', function (event) {
+        if (!nav.contains(event.relatedTarget)) {
+            closeMenu();
+        }
+    });
+
     // Match the CSS scroll-padding-top so the probe line lines up with where
     // anchor links actually park each section.
-    const scrollPaddingTop =
+    let scrollPaddingTop =
         parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
         nav.offsetHeight;
 
@@ -169,12 +179,35 @@
             }
         });
 
+        // A content-height final section may not reach the header probe before
+        // scrolling ends. Keep its visible navigation state accurate at the end.
+        const lastSection = trackedSections[trackedSections.length - 1];
+        const atPageEnd = window.scrollY > 0 &&
+            window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        if (lastSection && atPageEnd && lastSection.getBoundingClientRect().top < window.innerHeight) {
+            currentId = lastSection.getAttribute('id');
+        }
+
         if (currentId === lastActiveId) return;
         lastActiveId = currentId;
 
         navLinksAll.forEach(function (link) {
-            link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+            const isCurrent = link.getAttribute('href') === '#' + currentId;
+            link.classList.toggle('active', isCurrent);
+            if (isCurrent) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
         });
+    }
+
+    // Text resizing and translated labels can make the header wrap. Keep
+    // anchor destinations and the active-section probe below its actual edge.
+    function updateNavigationLayout() {
+        scrollPaddingTop = Math.ceil(nav.getBoundingClientRect().height) + 12;
+        htmlElement.style.setProperty('--nav-offset', scrollPaddingTop + 'px');
+        updateActiveNav();
     }
 
     let ticking = false;
@@ -187,6 +220,11 @@
     // Keep navigation links usable and controls hidden until all navigation
     // and theme handlers are ready. CSS supplies the layout without scripts.
     htmlElement.classList.add('nav-enhanced');
-    updateActiveNav();
+    updateNavigationLayout();
+    window.addEventListener('resize', updateNavigationLayout, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+        const navResizeObserver = new ResizeObserver(updateNavigationLayout);
+        navResizeObserver.observe(nav);
+    }
 
 })();
