@@ -60,7 +60,7 @@
                 <div class="lang-toggle">
                     <span class="lang-toggle__link lang-toggle__link--active" aria-current="page">EN</span>
                     <span class="lang-toggle__sep" aria-hidden="true">|</span>
-                    <a href="lv.html" class="lang-toggle__link" aria-label="Latviešu">LV</a>
+                    <a href="lv.html" class="lang-toggle__link" aria-label="LV &mdash; Latviešu" lang="lv" hreflang="lv">LV</a>
                 </div>
                 <!-- Theme toggle button -->
                 <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" data-label-light="Switch to dark mode" data-label-dark="Switch to light mode">
@@ -97,7 +97,7 @@
         </div>
     </nav>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
         <!-- Hero -->
         <section class="hero" id="hero">
             <div class="hero__inner container">
@@ -108,7 +108,7 @@
                     <p class="hero__proof">15+ years delivering software across healthcare, government and retail.</p>
                     <p class="hero__availability">Available for contract work &middot; Remote (EU &amp; UK)</p>
                     <div class="hero__actions">
-                        <a href="#contact" class="hero__cta">Discuss a contract</a>
+                        <a href="mailto:bernards.gulbis+contract@gmail.com?subject=Contract%20enquiry" class="hero__cta">Email me about a contract</a>
                         <a href="#portfolio" class="hero__cta hero__cta--secondary">See selected work</a>
                     </div>
                 </div>
@@ -133,7 +133,7 @@
                 </div>
                 <div class="about reveal">
                     <div class="about__text">
-                        <p>I join existing engineering teams to build, integrate and modernize business-critical .NET applications. I take work through implementation, testing and production rollout.</p>
+                        <p>I work within existing engineering teams on business-critical .NET applications, taking changes through implementation, testing and production rollout.</p>
                         <ul class="about__services" role="list">
                             <li>Building new .NET and React applications on Azure.</li>
                             <li>Integrating APIs, identity providers and third-party systems.</li>
@@ -164,75 +164,88 @@
                 </div>
                 <div class="projects">
                     <div class="project-card reveal">
-                        <h3 class="project-card__title">Tapi Home Visits Scheduling</h3>
-                        <p class="project-card__description">Live Skedulo integration delivers optimized daily routes to Tapi&rsquo;s home consultants across the UK. Tapi reported <a href="https://www.tapi.co.uk/trust" target="_blank" rel="noopener noreferrer">220 stores and 230 mobile showrooms<span class="sr-only"> (opens in new tab)</span></a> in October 2026.</p>
+                        <div class="project-card__overview">
+                            <h3 class="project-card__title">Tapi Home Visits Scheduling</h3>
+                            <p class="project-card__description">A production Skedulo integration delivers optimized daily routes to Tapi&rsquo;s home consultants across the UK.</p>
+                        </div>
                         <dl class="project-card__details">
                             <dt>Challenge</dt>
-                            <dd>Coordinate home visits and daily routing for a UK-wide retail operation.</dd>
+                            <dd>Coordinate home visits for a retail operation.</dd>
                             <dt>My contribution</dt>
-                            <dd>Delivered the routing integration and Microsoft Entra ID authentication; developing appointment diary and call centre applications with .NET 11, React and Azure.</dd>
+                            <dd>Delivered the routing integration and Microsoft Entra ID authentication.</dd>
                             <dt>Current status</dt>
-                            <dd>Development of the appointment diary and call centre applications is ongoing.</dd>
+                            <dd>Developing appointment diary and call centre applications with .NET 11, React and Azure.</dd>
                         </dl>
-                        <div class="project-card__tags">
-                            <span class="tag">Azure</span>
-                            <span class="tag">.NET 11</span>
-                            <span class="tag">React</span>
-                            <span class="tag">Microsoft Entra ID</span>
+                        <div class="project-card__footer">
+                            <div class="project-card__tags">
+                                <span class="tag">.NET 11</span>
+                                <span class="tag">Azure</span>
+                                <span class="tag">React</span>
+                                <span class="tag">Systems integration</span>
+                            </div>
+                            <a class="project-card__link" href="https://www.tapi.co.uk/book-a-home-visit" target="_blank" rel="noopener noreferrer">Visit product <span class="sr-only">&mdash; Tapi Home Visits Scheduling </span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                         </div>
-                        <a class="project-card__link" href="https://www.tapi.co.uk/book-a-home-visit" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                     </div>
                     <div class="project-card reveal">
-                        <h3 class="project-card__title">Visma HsPro &mdash; Norwegian health-station platform</h3>
-                        <p class="project-card__description">Patient records and national healthcare integrations for Norway&rsquo;s health stations. By October 2026, <a href="https://www.helsedirektoratet.no/digitalisering-og-e-helse/nasjonal-e-helseportefolje/tiltak-i-nasjonal-e-helseportefolje/digitalt-helsekort-for-gravide-norsk-helsenett" target="_blank" rel="noopener noreferrer">26 Norwegian municipalities<span class="sr-only"> (opens in new tab)</span></a> had begun using Visma&rsquo;s Digital Pregnancy Card offering.</p>
+                        <div class="project-card__overview">
+                            <h3 class="project-card__title">Visma HsPro &mdash; Norwegian health-station platform</h3>
+                            <p class="project-card__description">Patient identification continued without interruption during HsPro&rsquo;s population-data migration.</p>
+                        </div>
                         <dl class="project-card__details">
                             <dt>Challenge</dt>
-                            <dd>Migrate HsPro&rsquo;s population-data integration to Persontjenesten without interrupting patient identification.</dd>
+                            <dd>Move the integration to Norway&rsquo;s <a href="https://www.nhn.no/tjenester/persontjenesten" target="_blank" rel="noopener noreferrer">Persontjenesten<span class="sr-only"> (opens in new tab)</span></a> service.</dd>
                             <dt>My contribution</dt>
-                            <dd>Migrated the population-data integration, connected Helsenorge and DIPS Interactor, implemented federated authentication, and delivered the <a href="https://minflyt.no/blogg/naa-blir-helsekort-for-gravide-digitalt" target="_blank" rel="noopener noreferrer">Digital Pregnancy Card integration for pilot use<span class="sr-only"> (opens in new tab)</span></a>.</dd>
+                            <dd>Completed the migration, connected HsPro to <a href="https://www.helsenorge.no/en/" target="_blank" rel="noopener noreferrer">Helsenorge<span class="sr-only"> (opens in new tab)</span></a> and <a href="https://www.dips.com/sykehus/losninger/samhandling/interactor" target="_blank" rel="noopener noreferrer">DIPS Interactor<span class="sr-only"> (opens in new tab)</span></a>, implemented federated authentication, and delivered the <a href="https://minflyt.no/blogg/naa-blir-helsekort-for-gravide-digitalt" target="_blank" rel="noopener noreferrer">Digital Pregnancy Card integration for pilot use<span class="sr-only"> (opens in new tab)</span></a>.</dd>
                             <dt>Result</dt>
-                            <dd>Patient identification continued without interruption. Clinicians can electronically order laboratory and radiology tests and receive results. The pilot supported the transition from paper maternity records to shared digital information.</dd>
+                            <dd>Clinicians can electronically order laboratory and radiology tests and receive results. The pilot supported the transition from paper maternity records to shared digital information.</dd>
                         </dl>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET</span>
-                            <span class="tag">Enterprise Integration</span>
-                            <span class="tag">Healthcare Interoperability</span>
+                        <div class="project-card__footer">
+                            <div class="project-card__tags">
+                                <span class="tag">.NET</span>
+                                <span class="tag">Systems integration</span>
+                                <span class="tag">Healthcare interoperability</span>
+                            </div>
+                            <a class="project-card__link" href="https://minflyt.no/journalsystem/helsestasjon" target="_blank" rel="noopener noreferrer">Visit product <span class="sr-only">&mdash; Visma HsPro &mdash; Norwegian health-station platform </span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                         </div>
-                        <a class="project-card__link" href="https://minflyt.no/journalsystem/helsestasjon" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                     </div>
                     <div class="project-card reveal">
-                        <h3 class="project-card__title">WebSesam (now Publitech Logistik &amp; Lager)</h3>
-                        <p class="project-card__description">Healthcare logistics and medical equipment management used across Sweden. Across its product range, Publitech reports that <a href="https://publitech.se/" target="_blank" rel="noopener noreferrer">85% of Sweden&rsquo;s municipalities use its solutions and 95% of regions are customers<span class="sr-only"> (opens in new tab)</span></a>.</p>
+                        <div class="project-card__overview">
+                            <h3 class="project-card__title">WebSesam (now Publitech Logistik &amp; Lager)</h3>
+                            <p class="project-card__description">Staff can order and track wheelchairs, crutches and other medical equipment through a responsive web application.</p>
+                        </div>
                         <dl class="project-card__details">
                             <dt>Challenge</dt>
                             <dd>Modernize a legacy healthcare logistics application.</dd>
                             <dt>My contribution</dt>
                             <dd>Migrated WebSesam from .NET Framework to .NET Core and redeveloped its frontend in Angular.</dd>
-                            <dt>Result</dt>
-                            <dd>Staff can order and track wheelchairs, crutches and other medical equipment through a responsive web application.</dd>
                         </dl>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET Core</span>
-                            <span class="tag">Angular</span>
-                            <span class="tag">Legacy Modernization</span>
-                            <span class="tag">Architecture</span>
+                        <div class="project-card__footer">
+                            <div class="project-card__tags">
+                                <span class="tag">.NET Core</span>
+                                <span class="tag">Angular</span>
+                                <span class="tag">Legacy modernization</span>
+                            </div>
+                            <a class="project-card__link" href="https://publitech.se/logistiksystem" target="_blank" rel="noopener noreferrer">Visit product <span class="sr-only">&mdash; WebSesam (now Publitech Logistik &amp; Lager) </span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                         </div>
-                        <a class="project-card__link" href="https://publitech.se/logistiksystem" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                     </div>
                     <div class="project-card reveal">
-                        <h3 class="project-card__title">Electronic Declaration System (Latvia)</h3>
-                        <p class="project-card__description">National infrastructure for filing and processing tax declarations in Latvia. More than <a href="https://www.vid.gov.lv/en/media/2499/download?attachment=#page=19" target="_blank" rel="noopener noreferrer">790,000 individuals<span class="sr-only"> (opens PDF in new tab)</span></a> used EDS by the end of 2016.</p>
+                        <div class="project-card__overview">
+                            <h3 class="project-card__title">Electronic Declaration System (Latvia)</h3>
+                            <p class="project-card__description">Latvia&rsquo;s residents and businesses can file tax declarations online through a national system.</p>
+                        </div>
                         <dl class="project-card__details">
                             <dt>My contribution</dt>
                             <dd>Co-developed and maintained EDS for Latvia&rsquo;s State Revenue Service at Exigen Services (now Emergn), 2012&ndash;2018.</dd>
                             <dt>Project award</dt>
                             <dd>The Electronic Salary Tax Book project in EDS replaced paper booklets and received the <a href="https://lvportals.lv/dienaskartiba/275672-vid-istenotais-projekts-elektroniska-algas-nodokla-gramatina-iegust-platina-peli-2015" target="_blank" rel="noopener noreferrer">2015 Platīna pele award<span class="sr-only"> (opens in new tab)</span></a>.</dd>
                         </dl>
-                        <div class="project-card__tags">
-                            <span class="tag">.NET</span>
-                            <span class="tag">Government Infrastructure</span>
+                        <div class="project-card__footer">
+                            <div class="project-card__tags">
+                                <span class="tag">.NET</span>
+                                <span class="tag">Public-sector systems</span>
+                            </div>
+                            <a class="project-card__link" href="https://www.vid.gov.lv/en/electronic-declaration-system-eds" target="_blank" rel="noopener noreferrer">Visit product <span class="sr-only">&mdash; Electronic Declaration System (Latvia) </span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                         </div>
-                        <a class="project-card__link" href="https://www.vid.gov.lv/en/electronic-declaration-system-eds" target="_blank" rel="noopener noreferrer">Visit product <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg><span class="sr-only">(opens in new tab)</span></a>
                     </div>
                 </div>
             </div>
@@ -271,6 +284,13 @@
                             </div>
                         </figcaption>
                     </figure>
+                </div>
+                <div class="contact-invitation reveal">
+                    <div>
+                        <h3 class="contact-invitation__title">Have a project in mind?</h3>
+                        <p class="contact-invitation__text">Tell me what you need to build or improve, and your preferred timeframe.</p>
+                    </div>
+                    <a href="mailto:bernards.gulbis+contract@gmail.com?subject=Contract%20enquiry" class="email-cta">Email me about a contract</a>
                 </div>
             </div>
         </section>
@@ -317,7 +337,7 @@
                             <span class="tag">React</span>
                             <span class="tag">TypeScript / JavaScript</span>
                             <span class="tag">Playwright</span>
-                            <span class="tag">Accessibility (WCAG)</span>
+                            <a class="tag" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Accessibility (WCAG)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only"> (opens in new tab)</span></a>
                         </div>
                     </div>
                     <!-- Azure & DevOps -->
@@ -360,15 +380,15 @@
                             <h3 class="skill-category__title">Architecture &amp; Security</h3>
                         </div>
                         <div class="skill-category__tags">
-                            <span class="tag">Systems Integration</span>
+                            <span class="tag">Systems integration</span>
                             <span class="tag">OAuth 2.0 / OpenID Connect</span>
-                            <span class="tag">Application Security</span>
-                            <span class="tag">Vulnerability Remediation</span>
-                            <span class="tag">Legacy Modernization</span>
-                            <span class="tag">Domain-Driven Design</span>
+                            <a class="tag" href="https://owasp.org/projects/top-ten" target="_blank" rel="noopener noreferrer">Application security (OWASP Top 10)<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only"> (opens in new tab)</span></a>
+                            <span class="tag">Vulnerability remediation</span>
+                            <span class="tag">Legacy modernization</span>
+                            <span class="tag">Domain-driven design</span>
                         </div>
                     </div>
-                    <p class="skills__approach">I use Claude Code, agent orchestration and custom agent skills alongside test-driven development. I review each change and use automated tests to check it before release.</p>
+                    <p class="skills__approach">I review each change and use automated tests to check it before release. I use Claude Code, agent orchestration and custom agent skills alongside test-driven development.</p>
                     <!-- Languages -->
                     <div class="skill-category skill-category--languages">
                         <div class="skill-category__header">
@@ -405,9 +425,8 @@
                             <h3 class="timeline__title">Senior Full-Stack Engineer</h3>
                             <span class="timeline__company">Tapi Carpets &amp; Floors (UK) &middot; Riga, Latvia (Remote)<small class="timeline__engagement">contract via Gulbis Solutions</small></span>
                             <ul class="timeline__highlights" role="list">
-                                <li>Developing appointment diary and call centre applications for Tapi&rsquo;s UK Home Visits operation.</li>
-                                <li>Delivered production routing integration with the <a href="https://www.skedulo.com/" target="_blank" rel="noopener noreferrer">Skedulo<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> field service scheduling platform, feeding optimized daily routes through to consultants in the field.</li>
-                                <li>Implemented Microsoft Entra ID authentication. Working with .NET 11, Entity Framework Core and React on Azure, using Azure DevOps.</li>
+                                <li>Developing appointment diary and call centre applications with .NET 11, React and Azure.</li>
+                                <li>Delivered production <a href="https://www.skedulo.com/" target="_blank" rel="noopener noreferrer">Skedulo<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> routing integration and Microsoft Entra ID authentication.</li>
                             </ul>
                         </div>
                     </div>
@@ -419,10 +438,8 @@
                             <h3 class="timeline__title">Senior Software Developer</h3>
                             <span class="timeline__company">Visma Flyt (Norway) &middot; Riga, Latvia (Hybrid)</span>
                             <ul class="timeline__highlights" role="list">
-                                <li>Delivered HsPro&rsquo;s <a href="https://www.helsenorge.no/en/pregnancy-and-maternity-care-in-norway/antenatal-health-card/" target="_blank" rel="noopener noreferrer">Digital Pregnancy Card<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> integration for pilot use, supporting shared digital maternity records.</li>
-                                <li>Migrated HsPro&rsquo;s population-data integration to Norsk helsenett&rsquo;s <a href="https://www.nhn.no/tjenester/persontjenesten" target="_blank" rel="noopener noreferrer">Persontjenesten<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> service, maintaining uninterrupted patient identification.</li>
-                                <li>Built the integration with <a href="https://www.dips.com/sykehus/losninger/samhandling/interactor" target="_blank" rel="noopener noreferrer">DIPS Interactor<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>, enabling electronic ordering of laboratory and radiology tests and receipt of results in HsPro.</li>
-                                <li>Integrated federated sign-in across <a href="https://www.helseid.no/" target="_blank" rel="noopener noreferrer">HelseID<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> (Norway&rsquo;s national healthcare identity provider), VismaConnect, and local OpenID Connect providers.</li>
+                                <li>Built HsPro integrations for electronic test ordering and a <a href="https://www.helsenorge.no/en/pregnancy-and-maternity-care-in-norway/antenatal-health-card/" target="_blank" rel="noopener noreferrer">Digital Pregnancy Card<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> pilot.</li>
+                                <li>Implemented federated sign-in with <a href="https://www.helseid.no/" target="_blank" rel="noopener noreferrer">HelseID<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>, <a href="https://docs.connect.visma.com/docs/identity-provider" target="_blank" rel="noopener noreferrer">VismaConnect<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> and OpenID Connect providers.</li>
                             </ul>
                         </div>
                     </div>
@@ -434,8 +451,8 @@
                             <h3 class="timeline__title">Senior Software Developer</h3>
                             <span class="timeline__company">Visma Publitech (Sweden) &middot; Riga, Latvia (Hybrid)</span>
                             <ul class="timeline__highlights" role="list">
-                                <li>Built a real-time warehouse data dashboard using React and a .NET API.</li>
-                                <li>Modernized WebSesam from .NET Framework to .NET Core and redeveloped its frontend in Angular as a responsive single-page application.</li>
+                                <li>Built a real-time warehouse dashboard with React and a .NET API.</li>
+                                <li>Migrated WebSesam to .NET Core and rebuilt its frontend in Angular.</li>
                             </ul>
                         </div>
                     </div>
@@ -447,9 +464,8 @@
                             <h3 class="timeline__title">Software Developer</h3>
                             <span class="timeline__company">Exigen Services (now Emergn) &middot; Riga, Latvia</span>
                             <ul class="timeline__highlights" role="list">
-                                <li>Co-developed and maintained the Electronic Declaration System for the State Revenue Service of Latvia.</li>
-                                <li>Delivered the Bank Account Register for the State Revenue Service.</li>
-                                <li>Built and maintained the core information system for the Maritime Administration of Latvia.</li>
+                                <li>Delivered the Bank Account Register and co-developed EDS for Latvia&rsquo;s State Revenue Service.</li>
+                                <li>Built and maintained the Maritime Administration of Latvia&rsquo;s core information system.</li>
                             </ul>
                         </div>
                     </div>
@@ -461,11 +477,8 @@
                             <h3 class="timeline__title">Junior Software Developer</h3>
                             <span class="timeline__company">Vintegra &middot; Riga, Latvia</span>
                             <ul class="timeline__highlights" role="list">
-                                <li>Designed integrations with Epicor iScala ERP.</li>
-                                <li>Developed and maintained a localized web shop for APE Motors, a Latvian automotive parts wholesaler serving repair shops and parts retailers.
-                                    <small class="timeline__context">Company context: <a href="https://www.apemotors.lv/en-gb/home" target="_blank" rel="noopener noreferrer">4,000 business customers<span class="sr-only"> (opens in new tab)</span></a> overall (undated website figure; not webshop usage or a measurement of my 2011&ndash;2012 work).</small>
-                                </li>
-                                <li>Delivered a software integration solution for a forest and woodworking company.</li>
+                                <li>Built and maintained <a href="https://www.apemotors.lv/en-gb/home" target="_blank" rel="noopener noreferrer">APE Motors<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a>&rsquo; webshop and designed <a href="https://www.epicor.com/en/products/enterprise-resource-planning-erp/iscala/" target="_blank" rel="noopener noreferrer">Epicor iScala<svg class="external-link-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span class="sr-only">(opens in new tab)</span></a> ERP integrations.</li>
+                                <li>Delivered software integration for a forest and woodworking company.</li>
                             </ul>
                         </div>
                     </div>
@@ -603,34 +616,32 @@
             <div class="container">
                 <div class="section__header reveal">
                     <h2 class="section__title">Let&rsquo;s discuss your project</h2>
-                    <p class="section__subtitle">Available for contract and consultancy engagements, remote across the EU and UK. Happy to discuss new .NET and React applications on Azure, systems integration, or platform modernization.</p>
+                    <p class="section__subtitle">Available for remote contract and consultancy work across the EU and UK.</p>
                     <p class="contact__prompt">Tell me about the application you want to build or the system you need help with, and your preferred timeframe.</p>
                 </div>
                 <div class="contact stagger">
-                    <a href="mailto:bernards.gulbis@gmail.com" class="contact__link">
+                    <a href="mailto:bernards.gulbis+contract@gmail.com?subject=Contract%20enquiry" class="contact__link contact__link--primary">
                         <svg class="contact__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg>
-                        <span class="contact__label">Email</span>
-                        <span class="contact__value">bernards.gulbis@gmail.com</span>
+                        <span class="contact__label">Email me about a contract</span>
+                        <span class="contact__value">bernards.gulbis+contract<wbr>@gmail.com</span>
                     </a>
-                    <a href="https://www.linkedin.com/in/bernards-gulbis" target="_blank" rel="noopener noreferrer" class="contact__link">
+                    <a href="https://www.linkedin.com/in/bernards-gulbis" target="_blank" rel="noopener noreferrer" class="contact__profile">
                         <svg class="contact__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                             <rect x="2" y="9" width="4" height="12"></rect>
                             <circle cx="4" cy="4" r="2"></circle>
                         </svg>
-                        <span class="contact__label">LinkedIn</span>
-                        <span class="contact__value">bernards-gulbis</span>
+                        <span>LinkedIn</span>
                         <span class="sr-only">(opens in new tab)</span>
                     </a>
-                    <a href="https://github.com/bernards-gulbis" target="_blank" rel="noopener noreferrer" class="contact__link">
+                    <a href="https://github.com/bernards-gulbis" target="_blank" rel="noopener noreferrer" class="contact__profile">
                         <svg class="contact__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
                         </svg>
-                        <span class="contact__label">GitHub</span>
-                        <span class="contact__value">bernards-gulbis</span>
+                        <span>GitHub</span>
                         <span class="sr-only">(opens in new tab)</span>
                     </a>
                 </div>
